@@ -146,7 +146,7 @@
         <button class="primary" id="saveBtn" disabled>Save to site</button>
         <button class="ghost" id="cancelBtn">Cancel</button>
       </div>
-      <div class="hint">Saving commits the change and the site republishes itself in about a minute.</div>
+      <div class="hint" id="saveHint">Saving commits the change and the site republishes itself in about a minute.</div>
     </div>
 
     <div class="card hidden" id="pendingCard">
@@ -178,7 +178,9 @@
     sections: [],
     pending: [],       // {kind:'add'|'edit'|'remove', label, undo:function}
     uploads: [],       // {path, base64, previewUrl, name}
-    editing: null      // piece being edited, or null when adding
+    editing: null,     // piece being edited, or null when adding
+    savedPiece: null,  // the piece just saved, so the editor can show it afterwards
+    justSaved: false   // true between a successful save and the next edit
   };
 
   var $ = function(id){ return document.getElementById(id); };
@@ -322,17 +324,40 @@
     syncButton();
   }
 
-  // one button, two meanings: stage the thing being edited, or publish what is
-  // already staged. The label and the enabled state always say which.
+  // one button, two meanings: save the thing being edited, or publish what is
+  // already staged. The label, the enabled state and the hint always say which.
+  var HINT_DEFAULT = 'Saving commits the change and the site republishes itself in about a minute.';
+
+  function editDirty(){
+    var p = state.editing;
+    if (!p) return false;
+    return $('capInput').value.trim() !== String(p.caption || '').trim() ||
+           $('subInput').value.trim() !== String(p.sub || '').trim();
+  }
+
   function syncButton(){
-    var editing = !!state.editing;
-    $('saveBtn').textContent = editing ? 'Save caption' : 'Save to site';
-    $('saveBtn').disabled = editing ? false : !state.pending.length;
+    var hint = $('saveHint');
+    if (state.editing) {
+      var dirty = editDirty();
+      $('saveBtn').textContent = 'Save caption';
+      $('saveBtn').disabled = !dirty;
+      $('cancelBtn').textContent = state.justSaved ? 'New piece' : 'Cancel';
+      if (dirty) hint.textContent = 'Ready to save. Pressing it publishes straight away.';
+      else if (state.justSaved) hint.textContent = 'Saved. The corner shows when the site itself is updated.';
+      else hint.textContent = 'Nothing edited yet — change the text, then save.';
+    } else {
+      $('saveBtn').textContent = 'Save to site';
+      $('saveBtn').disabled = !state.pending.length;
+      $('cancelBtn').textContent = 'Cancel';
+      hint.textContent = HINT_DEFAULT;
+    }
   }
 
   /* ---------- actions ---------- */
   function startEdit(p){
     state.editing = p;
+    state.justSaved = false;
+    state.savedPiece = null;
     $('editorTitle').textContent = 'Edit caption';
     $('sectionSel').value = p.section;
     $('sectionSel').disabled = true;
@@ -346,6 +371,8 @@
 
   function startAdd(){
     state.editing = null;
+    state.justSaved = false;
+    state.savedPiece = null;
     $('editorTitle').textContent = 'Add a piece';
     $('sectionSel').disabled = false;
     $('capInput').value = '';
@@ -371,20 +398,15 @@
       state.working = WorkEngine.editPiece(state.working, p, {caption: cap, sub: sub});
     } catch(e){ alert('Could not edit that piece: ' + e.message); return; }
     if (state.working === before) {
-      // the fields hold nothing new, but a change may already be staged: publish that
-      if (state.pending.length) {
-        state.editing = null;
-        startAdd();
-        render();
-        save();
-      } else setLive('no change to save', 'warn');
+      // nothing new in the fields; if a change is already staged, publish that
+      if (state.pending.length) { save(); return; }
+      setLive('nothing edited yet', 'warn');
       return;
     }
+    state.savedPiece = p;
+    state.justSaved = false;
     state.pending.push({kind:'edit', label:'Caption: ' + cap.slice(0, 60)});
-    state.editing = null;
     $('sectionSel').disabled = false;
-    $('cancelBtn').classList.add('hidden');
-    startAdd();
     render();
     setLive('unsaved change', 'warn');
     save();
@@ -452,6 +474,11 @@
     $('saveBtn').disabled = !(picked && $('capInput').value.trim());
   }
 
+  function onFieldInput(){
+    if (state.editing) { state.justSaved = false; syncButton(); return; }
+    updateAddButton();
+  }
+
   function applyAdd(){
     if (state.editing) return;
     var section = $('sectionSel').value;
@@ -473,9 +500,10 @@
     } catch(e){ alert('Could not add that piece: ' + e.message); return; }
     if (state.working === before) {
       if (state.pending.length) { save(); return; }
-      setLive('nothing to save', 'warn');
+      setLive('nothing added yet', 'warn');
       return;
     }
+    state.savedPiece = {src: path, section: section};
     state.uploads.push({path: path, base64: picked.base64, previewUrl: picked.dataUrl, name: name});
     state.pending.push({kind:'add', label:'Added to ' + section + ': ' + cap.slice(0, 50)});
     picked = null;
@@ -519,6 +547,7 @@
       state.uploads = [];
       setLive('saved · publishing…', 'warn');
       render();
+      afterSaved();
       waitForLive();
     }).catch(function(err){
       if (err.status === 409) {
@@ -530,6 +559,25 @@
       }
       $('saveBtn').disabled = false;
     });
+  }
+
+  // after a save the editor shows what was saved, so the page never looks like
+  // it swallowed the change
+  function afterSaved(){
+    var p = state.savedPiece;
+    var fresh = p ? state.pieces.filter(function(x){ return x.src === p.src && x.section === p.section; })[0] : null;
+    if (!fresh) { startAdd(); return; }
+    state.editing = fresh;
+    state.savedPiece = null;
+    state.justSaved = true;
+    $('editorTitle').textContent = 'Saved';
+    $('sectionSel').value = fresh.section;
+    $('sectionSel').disabled = true;
+    $('capInput').value = fresh.caption;
+    $('subInput').value = fresh.sub || '';
+    $('drop').classList.add('hidden');
+    $('cancelBtn').classList.remove('hidden');
+    syncButton();
   }
 
   function waitForLive(){
@@ -586,7 +634,8 @@
   $('reloadBtn').onclick = function(){ if (state.pending.length && !confirm('Throw away the changes you have not saved?')) return; loadSite().catch(function(){}); };
   $('search').oninput = function(){ render(); };
   $('sectionSel').onchange = function(){ if (!state.editing) $('subInput').value = defaultSub($('sectionSel').value); };
-  $('capInput').oninput = updateAddButton;
+  $('capInput').oninput = onFieldInput;
+  $('subInput').oninput = onFieldInput;
   $('saveBtn').onclick = function(){ state.editing ? applyEdit() : applyAdd(); };
   $('cancelBtn').onclick = function(){
     state.editing = null;
