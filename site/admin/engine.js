@@ -24,6 +24,24 @@
 
   function hasArabic(s) { return /[\u0600-\u06FF]/.test(String(s || '')); }
 
+  // the page stores text with entities (&amp; &nbsp; &#39;); the editor works in
+  // real characters and escapes again on the way out, so a caption the user
+  // types and the caption the file holds compare as the same text
+  var ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0',
+    times: '\u00d7', hellip: '\u2026', mdash: '\u2014', ndash: '\u2013',
+    lsquo: '\u2018', rsquo: '\u2019', ldquo: '\u201c', rdquo: '\u201d',
+    middot: '\u00b7', bull: '\u2022', deg: '\u00b0', copy: '\u00a9', reg: '\u00ae', trade: '\u2122',
+    ensp: '\u2002', emsp: '\u2003', thinsp: '\u2009' };
+  function decode(s) {
+    return String(s == null ? '' : s).replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, function (m, e) {
+      if (e.charAt(0) === '#') {
+        var n = (e.charAt(1) === 'x' || e.charAt(1) === 'X') ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+        return isNaN(n) ? m : String.fromCodePoint(n);
+      }
+      return Object.prototype.hasOwnProperty.call(ENT, e) ? ENT[e] : m;
+    });
+  }
+
   // index just past the <div> that starts at `start`
   function matchDiv(html, start) {
     var re = /<div\b|<\/div>/g;
@@ -69,9 +87,9 @@
       out.push({
         index: out.length,
         section: section,
-        caption: bm ? bm[2] : '',
+        caption: bm ? decode(bm[2]) : '',
         captionAttrs: bm ? bm[1] : '',
-        sub: sm ? sm[1] : '',
+        sub: sm ? decode(sm[1]) : '',
         src: src,
         alt: alt,
         classes: cls,
@@ -242,6 +260,7 @@
   return {
     sections: sections,
     pieces: cards,
+    decode: decode,
     sectionCardImage: sectionCardImage,
     addPiece: addPiece,
     editPiece: editPiece,

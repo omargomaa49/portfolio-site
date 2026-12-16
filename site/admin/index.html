@@ -186,6 +186,16 @@
   var $ = function(id){ return document.getElementById(id); };
   var esc = function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
 
+  // what a line of the page looks like to a visitor: no markup, entities as the
+  // characters they stand for, whitespace collapsed. The pending panel diffs
+  // this, never the raw markup, so a caption never reads "Koko &amp;amp; Beef".
+  function visibleLine(line){
+    return WorkEngine.decode(String(line).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+  }
+  function visibleText(html){
+    return String(html).split('\n').map(visibleLine).filter(function(t){ return t.length; }).join('\n');
+  }
+
   function setLive(text, kind){
     $('liveText').textContent = text;
     var d = $('liveDot'); d.className = 'dot' + (kind ? ' ' + kind : '');
@@ -306,13 +316,13 @@
       syncButton();
       return;
     }
-    var diff = WorkEngine.diffSummary(state.html, state.working);
+    var diff = WorkEngine.diffSummary(visibleText(state.html), visibleText(state.working));
     var places = diff.hunks === 1 ? '1 place' : diff.hunks + ' places';
     var html = '<div style="margin-bottom:8px">' + state.pending.length + ' change' + (state.pending.length===1?'':'s') +
       ' · ' + diff.changed + ' line' + (diff.changed===1?'':'s') + ' in ' + places + '</div>';
     var CAP = 8;
-    diff.removed.slice(0, CAP).forEach(function(l){ html += '<div class="del">- ' + esc(l.trim().slice(0, 160)) + '</div>'; });
-    diff.added.slice(0, CAP).forEach(function(l){ html += '<div class="add">+ ' + esc(l.trim().slice(0, 160)) + '</div>'; });
+    diff.removed.slice(0, CAP).forEach(function(l){ html += '<div class="del">- ' + esc(l.slice(0, 160)) + '</div>'; });
+    diff.added.slice(0, CAP).forEach(function(l){ html += '<div class="add">+ ' + esc(l.slice(0, 160)) + '</div>'; });
     if (diff.removed.length > CAP || diff.added.length > CAP) {
       html += '<div class="hint">(+' + Math.max(0, diff.removed.length - CAP) + ' more removed, +' + Math.max(0, diff.added.length - CAP) + ' more added, not shown)</div>';
     }
@@ -344,7 +354,7 @@
       $('cancelBtn').textContent = state.justSaved ? 'New piece' : 'Cancel';
       if (dirty) hint.textContent = 'Ready to save. Pressing it publishes straight away.';
       else if (state.justSaved) hint.textContent = 'Saved. The corner shows when the site itself is updated.';
-      else hint.textContent = 'Nothing edited yet — change the text, then save.';
+      else hint.textContent = 'Nothing edited yet — the text already matches the site.';
     } else {
       $('saveBtn').textContent = 'Save to site';
       $('saveBtn').disabled = !state.pending.length;
@@ -400,7 +410,7 @@
     if (state.working === before) {
       // nothing new in the fields; if a change is already staged, publish that
       if (state.pending.length) { save(); return; }
-      setLive('nothing edited yet', 'warn');
+      setLive('nothing edited — the text already matches the site', 'warn');
       return;
     }
     state.savedPiece = p;
