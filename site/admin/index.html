@@ -301,7 +301,7 @@
     var body = $('pendingBody');
     if (!state.pending.length) {
       body.textContent = 'No changes yet.';
-      $('saveBtn').disabled = true;
+      syncButton();
       return;
     }
     var diff = WorkEngine.diffSummary(state.html, state.working);
@@ -315,8 +315,19 @@
       html += '<div class="hint">(+' + Math.max(0, diff.removed.length - CAP) + ' more removed, +' + Math.max(0, diff.added.length - CAP) + ' more added, not shown)</div>';
     }
     html += '<div style="margin-top:10px">' + state.pending.map(function(p){ return '• ' + esc(p.label); }).join('<br>') + '</div>';
+    html += '<div style="margin-top:12px"><button class="primary" id="commitBtn">Save to site</button></div>';
     body.innerHTML = html;
-    $('saveBtn').disabled = false;
+    var cb = $('commitBtn');
+    if (cb) cb.onclick = function(){ save(); };
+    syncButton();
+  }
+
+  // one button, two meanings: stage the thing being edited, or publish what is
+  // already staged. The label and the enabled state always say which.
+  function syncButton(){
+    var editing = !!state.editing;
+    $('saveBtn').textContent = editing ? 'Save caption' : 'Save to site';
+    $('saveBtn').disabled = editing ? false : !state.pending.length;
   }
 
   /* ---------- actions ---------- */
@@ -328,8 +339,7 @@
     $('capInput').value = p.caption;
     $('subInput').value = p.sub || '';
     $('drop').classList.add('hidden');
-    $('saveBtn').textContent = 'Save caption';
-    $('saveBtn').disabled = false;
+    syncButton();
     $('cancelBtn').classList.remove('hidden');
     window.scrollTo({top: 0, behavior: 'smooth'});
   }
@@ -341,8 +351,7 @@
     $('capInput').value = '';
     $('subInput').value = defaultSub($('sectionSel').value);
     $('drop').classList.remove('hidden');
-    $('saveBtn').textContent = 'Save to site';
-    $('saveBtn').disabled = true;
+    syncButton();
     $('cancelBtn').classList.add('hidden');
   }
 
@@ -361,14 +370,24 @@
     try {
       state.working = WorkEngine.editPiece(state.working, p, {caption: cap, sub: sub});
     } catch(e){ alert('Could not edit that piece: ' + e.message); return; }
-    if (state.working === before) { setLive('no change to save', 'warn'); return; }
+    if (state.working === before) {
+      // the fields hold nothing new, but a change may already be staged: publish that
+      if (state.pending.length) {
+        state.editing = null;
+        startAdd();
+        render();
+        save();
+      } else setLive('no change to save', 'warn');
+      return;
+    }
     state.pending.push({kind:'edit', label:'Caption: ' + cap.slice(0, 60)});
     state.editing = null;
     $('sectionSel').disabled = false;
     $('cancelBtn').classList.add('hidden');
-    render();
     startAdd();
+    render();
     setLive('unsaved change', 'warn');
+    save();
   }
 
   function doRemove(p){
@@ -452,16 +471,20 @@
         section: section, src: path, caption: cap, sub: sub, aspect: aspect, alt: cap
       });
     } catch(e){ alert('Could not add that piece: ' + e.message); return; }
-    if (state.working === before) { setLive('nothing to save', 'warn'); return; }
+    if (state.working === before) {
+      if (state.pending.length) { save(); return; }
+      setLive('nothing to save', 'warn');
+      return;
+    }
     state.uploads.push({path: path, base64: picked.base64, previewUrl: picked.dataUrl, name: name});
     state.pending.push({kind:'add', label:'Added to ' + section + ': ' + cap.slice(0, 50)});
     picked = null;
     $('drop').innerHTML = 'Drop an image here, or click to choose<div class="hint" style="margin-top:6px">JPEG or PNG. Large files are shrunk to 1400px before they are saved.</div>';
     $('capInput').value = '';
     $('subInput').value = defaultSub(section);
-    $('saveBtn').disabled = true;
     render();
     setLive('unsaved change', 'warn');
+    save();
   }
 
   /* ---------- save ---------- */
@@ -568,7 +591,6 @@
   $('cancelBtn').onclick = function(){
     state.editing = null;
     $('sectionSel').disabled = false;
-    $('saveBtn').textContent = 'Save to site';
     startAdd();
   };
   var drop = $('drop');

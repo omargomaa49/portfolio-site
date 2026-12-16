@@ -166,7 +166,16 @@
       });
     }
     if (patch.sub !== undefined) {
-      block = block.replace(/(<small\b[^>]*>)[\s\S]*?(<\/small>)/, function (_, a, b) { return a + esc(patch.sub) + b; });
+      block = block.replace(/(<small\b[^>]*>)[\s\S]*?(<\/small>)/, function (_, a, b) {
+        var attrs = a;
+        // the small line carries its own data-en mirror; keep it in step or drop it
+        if (/data-en="/.test(attrs)) {
+          attrs = hasArabic(patch.sub)
+            ? attrs.replace(/ data-en="[^"]*"/, '')
+            : attrs.replace(/data-en="[^"]*"/, 'data-en="' + esc(patch.sub).replace(/"/g, '&quot;') + '"');
+        }
+        return attrs + esc(patch.sub) + b;
+      });
     }
     return html.slice(0, c.start) + block + html.slice(c.end);
   }
