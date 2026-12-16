@@ -1,0 +1,46 @@
+name: Publish to surge
+
+# Every save in the dashboard becomes a commit here, and every commit on main
+# publishes the site folder to surge. Nothing publishes unless the checks below
+# pass, and the previous version stays available in git and in surge's own
+# revision history.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the site
+        uses: actions/checkout@v4
+
+      - name: Set up node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check the site before publishing
+        run: |
+          set -e
+          test -f site/index.html
+          grep -q 'id="grid"' site/index.html
+          grep -q '</html>' site/index.html
+          test -f site/assets/omar.jpg
+          count=$(grep -c 'data-c="' site/index.html || true)
+          echo "pieces in the page: $count"
+          test "$count" -ge 50
+
+      - name: Publish to omar-gomaa.surge.sh
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: npx --yes surge@0.59.0 ./site omar-gomaa.surge.sh

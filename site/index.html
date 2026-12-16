@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omar Gomaa — Graphic Designer</title>
+<meta name="description" content="Omar Gomaa, graphic designer. Book covers, packaging, print and social media design. Egypt and the Gulf.">
+<meta property="og:title" content="Omar Gomaa — Graphic Designer">
+<meta property="og:description" content="Book covers, packaging, print and social media design. Egypt and the Gulf.">
+<meta property="og:image" content="assets/work-athar.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/omar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html:not(.js) .rv{opacity:1;transform:none}
+:root{
+  --ink:#000004;
+  --ink-soft:#0B0B0E;
+  --paper:#FBFEF9;
+  --accent:#580C1F;
+  --accent-lit:#C52233;
+  --line:rgba(251,254,249,.13);
+  --muted:rgba(251,254,249,.55);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:clamp(76px,8.6vw,100px);-webkit-text-size-adjust:100%}
+body{
+  background:var(--ink);color:var(--paper);
+  font-family:'Inter Tight','IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif;
+  font-weight:400;line-height:1.5;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{width:100%;max-width:1360px;margin:0 auto;padding:0 clamp(16px,3.4vw,40px)}
+
+/* ---------- header ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:80;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:18px;
+  padding:16px clamp(16px,3.4vw,40px);
+  transition:background .5s var(--ease),backdrop-filter .5s var(--ease),padding .5s var(--ease);
+}
+header.solid{
+  background:#000004;
+  backdrop-filter:saturate(160%) blur(16px);
+  -webkit-backdrop-filter:saturate(160%) blur(16px);
+  padding-top:11px;padding-bottom:11px;
+}
+.brand{display:inline-flex;align-items:center;white-space:nowrap}
+.brand img{height:30px;width:auto;display:block}
+@media(max-width:720px){.brand img{height:24px}}
+nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px)}
+nav a{font-size:13.5px;color:var(--muted);transition:color .3s}
+nav a:hover{color:var(--paper)}
+.actions{display:flex;align-items:center;gap:10px}
+.pill{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:13px;font-weight:500;
+  background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:9px 6px 9px 17px;
+  transition:transform .4s var(--ease),background .3s;
+}
+.pill i{
+  display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  background:var(--accent-lit);color:#fff;font-style:normal;font-size:11px;
+  transition:transform .4s var(--ease);
+}
+.pill:hover{transform:translateY(-1px)}
+.pill:hover i{transform:rotate(45deg)}
+.pill.cv{background:transparent;color:var(--paper);border:1px solid rgba(251,254,249,.26);padding:9px 6px 9px 16px}
+.pill.cv i{background:rgba(251,254,249,.14);color:var(--paper)}
+.pill.cv:hover{background:rgba(251,254,249,.09)}
+.pill.cv:hover i{transform:none}
+.cvbtn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:14.5px;font-weight:500;letter-spacing:-.01em;
+  background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:0 24px;min-height:52px;
+  margin:0 0 clamp(22px,3vw,34px);
+  transition:transform .4s var(--ease),background .3s;
+}
+.cvbtn i{font-style:normal;font-size:13px;opacity:.7}
+.cvbtn:hover{transform:translateY(-1px)}
+@media(max-width:720px){
+  header{gap:8px;padding-left:15px;padding-right:15px}
+  .brand{font-size:11.5px;letter-spacing:.16em}
+  nav{gap:14px}
+  nav a{font-size:11.5px}
+  .pill{display:none}
+  .pill.cv{display:inline-flex;padding:0 14px;min-height:44px;font-size:12px}
+  .pill.cv i{display:none}
+}
+@media(max-width:400px){
+  nav{gap:11px}
+  nav a{font-size:11px}
+  .pill.cv{padding:0 11px;font-size:11.5px;min-height:44px}
+  .cvbtn{min-height:50px;padding:0 20px;font-size:14px}
+}
+
+/* ---------- hero ---------- */
+.hero-outer{padding:clamp(8px,1.2vw,14px) clamp(8px,1.2vw,14px) 0}
+.hero{
+  position:relative;overflow:hidden;
+  border-radius:clamp(18px,2.4vw,30px);
+  min-height:min(84svh,800px);
+  display:flex;flex-direction:column;justify-content:space-between;
+  gap:clamp(18px,2.4vw,32px);
+  padding:clamp(22px,3.2vw,52px);
+  padding-top:clamp(58px,5.6vw,82px);
+  background:
+    radial-gradient(115% 95% at 50% 4%, #C52233 0%, #84152a 24%, #460c17 46%, #0a0206 76%, #000004 100%);
+  isolation:isolate;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(52% 46% at 50% 30%, rgba(197,34,51,.55), transparent 70%);
+}
+.hero-top{position:relative;z-index:3}
+.eyebrow{
+  font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(251,254,249,.8);margin-bottom:clamp(12px,1.6vw,22px);
+}
+h1{
+  font-size:clamp(44px,10.2vw,158px);
+  font-weight:600;line-height:.84;letter-spacing:-.045em;
+}
+.hero-mid{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr;gap:clamp(18px,2.4vw,36px);
+  align-items:end;
+}
+@media(min-width:820px){.hero-mid{grid-template-columns:1fr auto}}
+.hero-lede{max-width:36ch}
+.hero-lede strong{
+  display:block;font-size:clamp(17px,1.8vw,25px);font-weight:500;line-height:1.3;
+  letter-spacing:-.02em;margin-bottom:8px;
+}
+.hero-lede span{font-size:15px;color:rgba(251,254,249,.7);line-height:1.55;display:block}
+.portrait{
+  position:absolute;inset:0;z-index:0;
+  border-radius:inherit;overflow:hidden;pointer-events:none;
+}
+.portrait img{
+  width:100%;height:100%;object-fit:cover;object-position:68% 16%;
+  filter:grayscale(1) contrast(1.08) brightness(.82);
+}
+.portrait::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 62% 2%, rgba(197,34,51,.72) 0%, rgba(132,21,42,.34) 26%, rgba(70,12,23,.10) 46%, transparent 62%),
+    linear-gradient(100deg, rgba(0,0,4,.975) 0%, rgba(0,0,4,.94) 24%, rgba(6,1,4,.72) 42%, rgba(20,4,9,.42) 60%, rgba(0,0,4,.55) 82%, rgba(0,0,4,.78) 100%);
+}
+@media(max-width:819px){
+  .portrait{position:absolute;inset:0;border-radius:inherit;margin:0}
+  .portrait img{object-position:50% 3%}
+  .portrait::after{
+    background:
+      radial-gradient(120% 70% at 60% 0%, rgba(197,34,51,.62) 0%, rgba(132,21,42,.30) 30%, transparent 60%),
+      linear-gradient(180deg, rgba(0,0,4,.95) 0%, rgba(6,1,4,.88) 26%, rgba(6,1,4,.74) 52%, rgba(0,0,4,.92) 100%);
+  }
+}
+.skills{
+  position:relative;z-index:4;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:14px 20px;
+  border-top:1px solid rgba(251,254,249,.22);
+  padding-top:16px;
+}
+@media(min-width:820px){.skills{grid-template-columns:repeat(4,1fr);gap:10px 24px}}
+.skills div{font-size:13px;color:rgba(251,254,249,.84);white-space:nowrap}
+.skills b{display:block;font-size:11px;font-weight:600;color:rgba(251,254,249,.5);margin-bottom:3px;letter-spacing:.08em}
+
+/* ---------- trusted ---------- */
+.trusted{
+  display:grid;grid-template-columns:1fr;gap:16px;align-items:center;
+  padding:clamp(22px,3vw,34px) clamp(20px,3vw,44px);
+  margin:clamp(8px,1.2vw,14px) clamp(8px,1.2vw,14px) 0;
+  border:1px solid var(--line);border-radius:clamp(18px,2.4vw,30px);
+  background:linear-gradient(180deg,rgba(251,254,249,.045),rgba(251,254,249,.012));
+}
+@media(min-width:820px){.trusted{grid-template-columns:200px 1fr;gap:30px}}
+.trusted p{font-size:11.5px;line-height:1.45;color:var(--muted);letter-spacing:.02em}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(18px,3.4vw,52px)}
+.logos span{
+  font-size:clamp(15px,1.6vw,20px);font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(251,254,249,.9);opacity:.72;
+  transition:opacity .4s,color .4s;
+}
+.logos span:hover{opacity:1;color:#fff}
+.logos small{display:block;font-size:9.5px;font-weight:400;letter-spacing:.14em;color:var(--muted);margin-top:2px;text-transform:uppercase}
+
+/* ---------- statement ---------- */
+.statement{padding:clamp(64px,9vw,140px) 0 clamp(40px,5vw,64px)}
+.st-grid{display:grid;grid-template-columns:1fr;gap:clamp(22px,3vw,56px)}
+@media(min-width:900px){.st-grid{grid-template-columns:.62fr 1fr;align-items:end}}
+.tag{
+  font-size:12.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-lit);margin-bottom:clamp(12px,1.6vw,20px);
+}
+h2{
+  font-size:clamp(34px,4.6vw,66px);font-weight:600;line-height:.98;letter-spacing:-.035em;
+}
+.st-right p{
+  font-size:clamp(15px,1.25vw,17.5px);line-height:1.62;color:rgba(251,254,249,.72);
+  max-width:52ch;margin-bottom:clamp(22px,3vw,34px);
+}
+.link-cta{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:clamp(15px,1.4vw,18px);font-weight:500;
+  padding-bottom:6px;border-bottom:1px solid rgba(251,254,249,.28);
+  transition:border-color .4s,color .4s;
+}
+.link-cta em{font-style:normal;transition:transform .45s var(--ease)}
+.link-cta:hover{border-color:var(--accent-lit);color:#fff}
+.link-cta:hover em{transform:translateX(6px)}
+
+/* ---------- work ---------- */
+.work-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:18px;padding-bottom:clamp(22px,3vw,34px);
+  border-bottom:1px solid var(--line);margin-bottom:clamp(22px,3vw,34px);
+}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{
+  font-size:12.5px;letter-spacing:.02em;
+  background:none;border:1px solid var(--line);color:var(--muted);
+  border-radius:999px;padding:8px 15px;cursor:pointer;
+  transition:background .3s,color .3s,border-color .3s;
+}
+.filters button:hover{color:var(--paper);border-color:rgba(251,254,249,.34)}
+.filters button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.6vw,20px);align-items:start}
+@media(min-width:820px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{
+  position:relative;cursor:pointer;display:flex;flex-direction:column;
+  transition:opacity .5s var(--ease),transform .6s var(--ease);
+}
+.card .shot{
+  position:relative;overflow:hidden;border-radius:clamp(12px,1.4vw,18px);
+  aspect-ratio:4/5;background:var(--ink-soft);
+}
+.card .shot img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .9s var(--ease),filter .6s;
+}
+.card:hover .shot img{transform:scale(1.045)}
+.card.fit .shot{background:#070709}
+.card.fit .shot img{object-fit:contain}
+.card.square .shot{aspect-ratio:1/1}
+.card.wide .shot{aspect-ratio:4/3}
+.card.tall .shot{aspect-ratio:1/1.4142}
+.card.logo .shot{
+  aspect-ratio:1/1;background:#070709;display:flex;align-items:center;justify-content:center;
+  padding:clamp(12px,6%,34px);
+}
+.card.logo .shot img{width:100%;height:100%;object-fit:contain;border-radius:4px;transform:none}
+.card.logo:hover .shot img{transform:none}
+.card .meta{
+  position:static;padding:12px 2px 0;background:none;
+  transform:none;opacity:1;min-height:44px;
+}
+.card .meta b{display:block;font-size:15px;font-weight:500;letter-spacing:-.01em}
+.card .meta small{display:block;font-size:12px;color:rgba(251,254,249,.72);margin-top:2px}
+.card.hide{display:none}
+.sec-card{display:none}
+.grid.all-on .sec-card{display:flex}
+.grid.all-on .card:not(.sec-card),.grid.all-on .brand-row{display:none}
+/* ---------- case study note ---------- */
+.cs-note{display:none}
+.cs-note.on{
+  display:block;margin:0 0 clamp(18px,2.6vw,32px);
+  border:1px solid var(--line);border-radius:clamp(16px,2vw,26px);
+  padding:clamp(20px,3vw,44px);
+  background:
+    radial-gradient(80% 130% at 88% 0%, rgba(197,34,51,.16), transparent 62%),
+    linear-gradient(180deg,rgba(251,254,249,.045),rgba(251,254,249,.012));
+}
+.cs-note p{font-size:clamp(14.5px,1.2vw,17px);line-height:1.66;color:rgba(251,254,249,.74);max-width:72ch;margin-bottom:14px}
+.cs-note .cs-note-end{color:rgba(251,254,249,.55);font-size:clamp(13.5px,1.1vw,15px);margin:clamp(16px,2.2vw,24px) 0 0}
+.pal-h{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(251,254,249,.5);margin:clamp(18px,2.4vw,28px) 0 0}
+.cs-pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;margin-top:12px}
+.cs-sw{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(251,254,249,.03)}
+.cs-sw .chip{height:clamp(52px,6vw,68px)}
+.cs-sw .lab{padding:8px 11px 10px}
+.cs-sw .lab b{display:block;font-size:12px;font-weight:500;color:rgba(251,254,249,.86)}
+.cs-sw .lab small{display:block;font-size:11px;letter-spacing:.06em;color:var(--muted);margin-top:2px}
+.cs-pal-note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+
+/* ---------- lightbox ---------- */
+.card[data-c]{cursor:zoom-in}
+.lb{
+  position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  padding:clamp(14px,4vw,60px);background:rgba(4,4,6,.95);
+  opacity:0;pointer-events:none;transition:opacity .28s var(--ease);
+}
+.lb.on{opacity:1;pointer-events:auto}
+.lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.6vw,18px);max-width:100%;max-height:100%}
+.lb-fig img{
+  display:block;max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);
+  width:auto;height:auto;object-fit:contain;border-radius:10px;background:#0b0b0e;
+}
+.lb-cap{text-align:center;max-width:min(680px,86vw)}
+.lb-cap b{display:block;font-size:15px;font-weight:500;letter-spacing:-.01em;color:var(--paper)}
+.lb-cap small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.lb-cap span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(251,254,249,.35);margin-top:8px}
+.lb-btn{
+  position:fixed;display:flex;align-items:center;justify-content:center;
+  background:rgba(20,20,24,.72);color:var(--paper);border:1px solid var(--line);
+  border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);
+  transition:background .2s,border-color .2s,opacity .2s;
+}
+.lb-btn:hover{background:rgba(40,40,46,.9);border-color:rgba(251,254,249,.34)}
+.lb-btn:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+.lb-close{top:clamp(12px,2.4vw,26px);right:clamp(12px,2.4vw,26px);width:46px;height:46px;font-size:22px;line-height:1}
+.lb-prev,.lb-next{top:50%;transform:translateY(-50%);width:46px;height:46px;font-size:24px;line-height:1}
+.lb-prev{left:clamp(8px,1.6vw,22px)}
+.lb-next{right:clamp(8px,1.6vw,22px)}
+.lb-btn[hidden]{display:none}
+@media(max-width:620px){
+  .lb-fig img{max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px)}
+  .lb-close{width:44px;height:44px}
+  .lb-prev,.lb-next{top:auto;bottom:16px;transform:none;width:42px;height:42px;font-size:20px;opacity:.9}
+  .lb-prev{left:calc(50% - 54px)}
+  .lb-next{left:calc(50% + 12px);right:auto}
+}
+body.lb-open{overflow:hidden}
+.brand-row{
+  grid-column:1/-1;display:none;align-items:center;gap:14px;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(251,254,249,.5);padding-top:8px;
+}
+.brand-row::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid.social-on .brand-row[data-for="social"],.grid.covers-on .brand-row[data-for="covers"],.grid.pack-on .brand-row[data-for="pack"],.grid.print-on .brand-row[data-for="print"],.grid.case-on .brand-row[data-for="case"],.grid.art-on .brand-row[data-for="art"]{display:flex}
+
+/* ---------- about ---------- */
+.about{padding:clamp(64px,9vw,140px) 0 clamp(40px,6vw,80px)}
+.ab-grid{display:grid;grid-template-columns:1fr;gap:clamp(24px,4vw,64px);align-items:center}
+@media(min-width:860px){.ab-grid{grid-template-columns:.82fr 1fr}}
+.ab-photo{
+  border-radius:clamp(16px,2vw,24px);overflow:hidden;aspect-ratio:1/1;
+  background:var(--ink-soft);position:relative;
+}
+.ab-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;filter:grayscale(1) contrast(1.1) brightness(.72);transition:filter .8s,transform .9s var(--ease)}
+.ab-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(200deg,rgba(88,12,31,.42),transparent 55%),linear-gradient(to top,rgba(0,0,4,.5),transparent 40%)}
+.ab-photo:hover img{filter:grayscale(0);transform:scale(1.03)}
+.ab-text p{font-size:clamp(15px,1.25vw,17.5px);line-height:1.65;color:rgba(251,254,249,.74);margin-bottom:16px;max-width:54ch}
+.ab-text p:last-of-type{margin-bottom:0}
+
+/* ---------- contact ---------- */
+.contact{padding:clamp(56px,8vw,120px) 0 clamp(48px,7vw,96px)}
+.ct-inner{
+  border-radius:clamp(18px,2.4vw,30px);
+  border:1px solid var(--line);
+  background:
+    radial-gradient(90% 120% at 82% 0%, rgba(197,34,51,.28), transparent 62%),
+    linear-gradient(180deg,rgba(251,254,249,.05),rgba(251,254,249,.012));
+  padding:clamp(28px,5vw,72px);
+}
+.mail{
+  display:block;font-size:clamp(22px,4.4vw,58px);font-weight:600;
+  letter-spacing:-.035em;line-height:1.06;margin:clamp(12px,2vw,22px) 0 clamp(26px,3.4vw,40px);
+  transition:color .4s;word-break:break-word;
+}
+.mail:hover{color:var(--accent-lit)}
+.ct-row{display:flex;flex-wrap:wrap;gap:10px}
+.ct-row a{
+  font-size:13px;border:1px solid var(--line);border-radius:999px;
+  padding:10px 18px;color:rgba(251,254,249,.8);
+  transition:background .3s,color .3s,border-color .3s;
+}
+.ct-row a:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+
+footer{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
+  padding:clamp(22px,3vw,34px) 0 clamp(26px,3vw,40px);
+  border-top:1px solid var(--line);
+  font-size:12px;color:var(--muted);
+}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<header id="hdr">
+  <a class="brand" href="#top" aria-label="Omar Gomaa"><img src="assets/logo.png" alt="Omar Gomaa" width="720" height="429"></a>
+  <nav>
+    <a href="#work" data-en="Work">Work</a>
+    <a href="#about" data-en="About">About</a>
+    <a href="#contact" data-en="Contact">Contact</a>
+  </nav>
+  <div class="actions">
+    <a class="pill cv" href="assets/Omar-Gomaa-Soliman-CV.pdf" download="Omar-Gomaa-Soliman-CV.pdf" type="application/pdf"><span data-en="Download CV">Download CV</span><i>↓</i></a>
+    <a class="pill" href="#contact"><span data-en="Get in touch">Get in touch</span><i>↗</i></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero-outer">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="eyebrow" data-en="Hey, I'm Omar Gomaa">Hey, I'm Omar Gomaa</div>
+        <h1 data-en="Graphic|Designer">Graphic<br>Designer</h1>
+      </div>
+      <div class="hero-mid">
+        <div class="hero-lede">
+          <strong data-en="Good design should feel effortless.">Good design should feel effortless.</strong>
+          <span data-en="From a logo to a full identity, I build work that holds up in print and on screen.">From a logo to a full identity, I build work that holds up in print and on screen.</span>
+        </div>
+      </div>
+          <div class="portrait"><img src="assets/omar.jpg" alt="Omar Gomaa"></div>
+
+    <div class="skills">
+        <div><b>01</b><span data-en="Brand Identity">Brand Identity</span></div>
+        <div><b>02</b><span data-en="Book Covers">Book Covers</span></div>
+        <div><b>03</b><span data-en="Packaging">Packaging</span></div>
+        <div><b>04</b><span data-en="Social Media">Social Media</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="trusted rv">
+    <p data-en="Trusted by brands I've helped shape">Trusted by brands I've helped shape</p>
+    <div class="logos">
+      <span>ATLAL<small data-en="Kuwait">Kuwait</small></span>
+      <span>Al-Fasih<small data-en="UAE">UAE</small></span>
+      <span>SOVX<small data-en="Egypt">Egypt</small></span>
+      <span>Marmara<small data-en="Syria">Syria</small></span>
+    </div>
+  </div>
+
+  <section class="statement">
+    <div class="wrap">
+      <div class="st-grid">
+        <div>
+          <div class="tag" data-en="Behind the designs">Behind the designs</div>
+          <h2 data-en="Design that makes people stop and look.">Design that makes people stop and look.</h2>
+        </div>
+        <div class="st-right rv">
+          <p data-en="Book covers, packaging and campaigns for clients in Egypt and the Gulf. I care about the details you only notice when they're wrong.">Book covers, packaging and campaigns for clients in Egypt and the Gulf. I care about the details you only notice when they're wrong.</p>
+          <a class="link-cta" href="#contact"><span data-en="Let's build something meaningful together">Let's build something meaningful together</span> <em>→</em></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="work-head">
+        <h2 style="font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em" data-en="Selected work">Selected work</h2>
+        <div class="filters" id="filters">
+          <button class="on" data-f="all" data-en="All">All</button>
+          <button data-f="covers" data-en="Book Covers">Book Covers</button>
+          <button data-f="pack" data-en="Packaging">Packaging</button>
+          <button data-f="print" data-en="Prints">Prints</button>
+          <button data-f="logos" data-en="Logos">Logos</button>
+          <button data-f="social" data-en="Social Media">Social Media</button>
+          <button data-f="case" data-en="Case Study">Case Study</button>
+          <button data-f="art" data-en="Artwork">Artwork</button>
+        </div>
+      </div>
+      <div class="cs-note" id="csNote">
+        <div class="tag" data-en="Bright Steps · Child Nursery Rebrand">Bright Steps · Child Nursery Rebrand</div>
+        <p>The first mark was five ideas in one word: a different lettering style for almost every letter, a flower over the i, a sun over the t, and an orange sweep holding the lot together. Friendly, and that was the right instinct. What it did not give us was anything to repeat, so every new post started again from zero, and at small sizes the word turned into texture.</p>
+        <p>The new wordmark keeps the warmth and adds the system. One hand draws every letter, rounded and slightly irregular, with grain in the fill. One palette moves through the word, so it can sit on cream, on teal or on a photograph and still look like itself. The sun now sits over the i, and two characters hide in the word: the e and the p in Steps have faces. Drawn to hold from an app icon up to a banner.</p>
+        <div class="pal-h" data-en="Palette, pulled from the identity">Palette, pulled from the identity</div>
+        <div class="cs-pal">
+          <div class="cs-sw"><div class="chip" style="background:#FFF8F0"></div><div class="lab"><b>Cream</b><small>#FFF8F0</small></div></div>
+          <div class="cs-sw"><div class="chip" style="background:#60AAA4"></div><div class="lab"><b>Teal</b><small>#60AAA4</small></div></div>
+          <div class="cs-sw"><div class="chip" style="background:#088A70"></div><div class="lab"><b>Deep green</b><small>#088A70</small></div></div>
+          <div class="cs-sw"><div class="chip" style="background:#F5A54A"></div><div class="lab"><b>Amber</b><small>#F5A54A</small></div></div>
+          <div class="cs-sw"><div class="chip" style="background:#D4683B"></div><div class="lab"><b>Terracotta</b><small>#D4683B</small></div></div>
+          <div class="cs-sw"><div class="chip" style="background:#F09C90"></div><div class="lab"><b>Pink</b><small>#F09C90</small></div></div>
+          <div class="cs-sw"><div class="chip" style="background:#6090A8"></div><div class="lab"><b>Blue</b><small>#6090A8</small></div></div>
+        </div>
+        <p class="cs-pal-note">The pink and the blue are sampled straight out of the letterforms.</p>
+        <p class="cs-note-end">Below: the two marks, the four pieces that launched the new identity, then the two outdoor days that applied it.</p>
+      </div>
+      <div class="grid all-on" id="grid">
+        <article class="card rv fit sec-card" data-sec="social" role="button" tabindex="0" aria-label="Show Social Media">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sovx-social-6.jpg" alt="Social Media"></div>
+          <div class="meta"><b data-en="Social Media">Social Media</b></div>
+        </article>
+        <article class="card rv fit sec-card" data-sec="covers" role="button" tabindex="0" aria-label="Show Book Covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-athar.jpg" alt="Book Covers"></div>
+          <div class="meta"><b data-en="Book Covers">Book Covers</b></div>
+        </article>
+        <article class="card rv fit sec-card" data-sec="pack" role="button" tabindex="0" aria-label="Show Packaging">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sovx-pack-2.jpg" alt="Packaging"></div>
+          <div class="meta"><b data-en="Packaging">Packaging</b></div>
+        </article>
+        <article class="card rv fit sec-card" data-sec="print" role="button" tabindex="0" aria-label="Show Prints">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sovx-print-1.jpg" alt="Prints"></div>
+          <div class="meta"><b data-en="Prints">Prints</b></div>
+        </article>
+        <article class="card rv fit sec-card" data-sec="logos" role="button" tabindex="0" aria-label="Show Logos">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-alasli-logo.png" alt="Logos"></div>
+          <div class="meta"><b data-en="Logos">Logos</b></div>
+        </article>
+        <article class="card rv fit sec-card" data-sec="case" role="button" tabindex="0" aria-label="Show Case Study">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/bs-logo-new.jpg" alt="Case Study"></div>
+          <div class="meta"><b data-en="Case Study">Case Study</b></div>
+        </article>
+        <article class="card rv fit sec-card" data-sec="art" role="button" tabindex="0" aria-label="Show Artwork">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/art-1.jpg" alt="Artwork"></div>
+          <div class="meta"><b data-en="Artwork">Artwork</b></div>
+        </article>
+        <div class="brand-row" data-for="covers"><span>ATLAL</span></div>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-athar.jpg" alt="Athar Al-Moallem cover"></div>
+          <div class="meta"><b data-en="Athar Al-Moallem">Athar Al-Moallem</b><small data-en="Book cover · ATLAL">Book cover · ATLAL</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-qawaneen.jpg" alt="Qawaneen Al-Hayba cover"></div>
+          <div class="meta"><b data-en="Qawaneen Al-Hayba">Qawaneen Al-Hayba</b><small data-en="Book cover · ATLAL">Book cover · ATLAL</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-halem.jpg" alt="Min Al-Halem ila Al-Fa'el cover"></div>
+          <div class="meta"><b data-en="Min Al-Halem ila Al-Fa'el">Min Al-Halem ila Al-Fa'el</b><small data-en="Book cover · ATLAL">Book cover · ATLAL</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-handasat.jpg" alt="Handasat Al-Elaqat cover"></div>
+          <div class="meta"><b data-en="Handasat Al-Elaqat">Handasat Al-Elaqat</b><small data-en="Book cover · ATLAL">Book cover · ATLAL</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-atlal-5.jpg" alt="ATLAL cover: Al-Wati' fi Kull Ilm Nafi'"></div>
+          <div class="meta"><b data-en="Al-Wati' fi Kull Ilm Nafi'">Al-Wati' fi Kull Ilm Nafi'</b><small data-en="Mohamed Faisal Al-Obaidi · ATLAL">Mohamed Faisal Al-Obaidi · ATLAL</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-atlal-6.jpg" alt="ATLAL cover: Amariyat"></div>
+          <div class="meta"><b data-en="Amariyat">Amariyat</b><small data-en="Dr. Nazim Al-Ammal · ATLAL">Dr. Nazim Al-Ammal · ATLAL</small></div>
+        </article>
+        <div class="brand-row" data-for="pack"><span>SOVX</span></div>
+        <article class="card rv square" data-c="pack">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sovx-pack-1.jpg" alt="SOVX packaging: Mixed Nuts"></div>
+          <div class="meta"><b data-en="Mixed Nuts">Mixed Nuts</b><small data-en="SOVX · Packaging">SOVX · Packaging</small></div>
+        </article>
+        <article class="card rv square" data-c="pack">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sovx-pack-2.jpg" alt="SOVX packaging: Pistachios"></div>
+          <div class="meta"><b data-en="Pistachios">Pistachios</b><small data-en="SOVX · Packaging">SOVX · Packaging</small></div>
+        </article>
+        <article class="card rv square" data-c="pack">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sovx-pack-3.jpg" alt="SOVX packaging: Cashews"></div>
+          <div class="meta"><b data-en="Cashews">Cashews</b><small data-en="SOVX · Packaging">SOVX · Packaging</small></div>
+        </article>
+        <div class="brand-row" data-for="pack"><span>ABHERA</span></div>
+        <article class="card rv fit wide" data-c="pack">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/work-abhera-pack-1.jpg" alt="ABHERA packaging: Hair Serum"></div>
+          <div class="meta"><b data-en="Hair Serum">Hair Serum</b><small data-en="ABHERA · Packaging">ABHERA · Packaging</small></div>
+        </article>
+        <article class="card rv fit wide" data-c="pack">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/work-abhera-pack-2.jpg" alt="ABHERA packaging: Toothpaste"></div>
+          <div class="meta"><b data-en="Toothpaste">Toothpaste</b><small data-en="ABHERA · Packaging">ABHERA · Packaging</small></div>
+        </article>
+        <article class="card rv fit wide" data-c="pack">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/work-abhera-pack-3.jpg" alt="ABHERA packaging: Body Splash"></div>
+          <div class="meta"><b data-en="Body Splash">Body Splash</b><small data-en="ABHERA · Packaging">ABHERA · Packaging</small></div>
+        </article>
+        <article class="card rv fit wide" data-c="pack">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/work-abhera-pack-4.jpg" alt="ABHERA packaging: Collagen Gel"></div>
+          <div class="meta"><b data-en="Collagen Gel">Collagen Gel</b><small data-en="ABHERA · Packaging">ABHERA · Packaging</small></div>
+        </article>
+        <div class="brand-row" data-for="print"><span>SOVX</span></div>
+        <article class="card rv fit tall" data-c="print">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/work-sovx-print-1.jpg" alt="SOVX menu and price list"></div>
+          <div class="meta"><b data-en="SOVX Menu">SOVX Menu</b><small data-en="SOVX · Prints">SOVX · Prints</small></div>
+        </article>
+        <div class="brand-row" data-for="print"><span>Bright Steps</span></div>
+        <article class="card rv fit" data-c="print">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/work-brightsteps-print-1.jpg" alt="Bright Steps child nursery workshop poster"></div>
+          <div class="meta"><b data-en="Bright Steps">Bright Steps</b><small data-en="Bright Steps · Prints">Bright Steps · Prints</small></div>
+        </article>
+        <article class="card rv logo" data-c="logos">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-alasli-logo.png" alt="Al-Asli Trading logo"></div>
+          <div class="meta"><b data-en="Al-Asli Trading">Al-Asli Trading</b></div>
+        </article>
+        <article class="card rv logo" data-c="logos">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-alfasih-logo.png" alt="Al-Fasih Typing Services logo"></div>
+          <div class="meta"><b data-en="Al-Fasih Typing Services">Al-Fasih Typing Services</b></div>
+        </article>
+        <article class="card rv logo" data-c="logos">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-abhera-logo.jpg" alt="ABHERA logo"></div>
+          <div class="meta"><b data-en="ABHERA">ABHERA</b></div>
+        </article>
+        <article class="card rv logo" data-c="logos">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-kalima-logo.jpg" alt="Kalima Law Firm logo"></div>
+          <div class="meta"><b data-en="Kalima Law Firm">Kalima Law Firm</b></div>
+        </article>
+        <div class="brand-row" data-for="social"><span>Al-Fasih</span></div>
+        <article class="card rv" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-alfasih-social-1.jpg" alt="Al-Fasih social media post 1"></div>
+          <div class="meta"><b>Al-Fasih</b><small data-en="Social media campaign · UAE">Social media campaign · UAE</small></div>
+        </article>
+        <article class="card rv" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-alfasih-social-2.jpg" alt="Al-Fasih social media post 2"></div>
+          <div class="meta"><b>Al-Fasih</b><small data-en="Social media campaign · UAE">Social media campaign · UAE</small></div>
+        </article>
+        <article class="card rv" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-alfasih-social-3.jpg" alt="Al-Fasih social media post 3"></div>
+          <div class="meta"><b>Al-Fasih</b><small data-en="Social media campaign · UAE">Social media campaign · UAE</small></div>
+        </article>
+        <article class="card rv" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-alfasih-social-4.jpg" alt="Al-Fasih social media post 4"></div>
+          <div class="meta"><b>Al-Fasih</b><small data-en="Social media campaign · UAE">Social media campaign · UAE</small></div>
+        </article>
+        <article class="card rv" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-alfasih-social-5.jpg" alt="Al-Fasih social media post 5"></div>
+          <div class="meta"><b>Al-Fasih</b><small data-en="Social media campaign · UAE">Social media campaign · UAE</small></div>
+        </article>
+        <article class="card rv" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-alfasih-social-6.jpg" alt="Al-Fasih social media post 6"></div>
+          <div class="meta"><b>Al-Fasih</b><small data-en="Social media campaign · UAE">Social media campaign · UAE</small></div>
+        </article>
+        <div class="brand-row" data-for="social"><span>SOVX</span></div>
+        <article class="card rv square" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sovx-social-1.jpg" alt="SOVX social media post 1"></div>
+          <div class="meta"><b>SOVX</b><small data-en="Social media campaign · Egypt">Social media campaign · Egypt</small></div>
+        </article>
+        <article class="card rv square" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sovx-social-2.jpg" alt="SOVX social media post 2"></div>
+          <div class="meta"><b>SOVX</b><small data-en="Social media campaign · Egypt">Social media campaign · Egypt</small></div>
+        </article>
+        <article class="card rv square" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sovx-social-3.jpg" alt="SOVX social media post 3"></div>
+          <div class="meta"><b>SOVX</b><small data-en="Social media campaign · Egypt">Social media campaign · Egypt</small></div>
+        </article>
+        <article class="card rv square" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sovx-social-4.jpg" alt="SOVX social media post 4"></div>
+          <div class="meta"><b>SOVX</b><small data-en="Social media campaign · Egypt">Social media campaign · Egypt</small></div>
+        </article>
+        <article class="card rv square" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sovx-social-5.jpg" alt="SOVX social media post 5"></div>
+          <div class="meta"><b>SOVX</b><small data-en="Social media campaign · Egypt">Social media campaign · Egypt</small></div>
+        </article>
+        <article class="card rv square" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sovx-social-6.jpg" alt="SOVX social media post 6"></div>
+          <div class="meta"><b>SOVX</b><small data-en="Social media campaign · Egypt">Social media campaign · Egypt</small></div>
+        </article>
+        <article class="card rv square" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sovx-social-7.jpg" alt="SOVX social media post 7"></div>
+          <div class="meta"><b>SOVX</b><small data-en="Social media campaign · Egypt">Social media campaign · Egypt</small></div>
+        </article>
+        <div class="brand-row" data-for="social"><span>Sahab</span></div>
+        <article class="card rv square" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sahab-social-1.jpg" alt="Sahab social media post 1"></div>
+          <div class="meta"><b data-en="Sahab">Sahab</b><small data-en="Social media campaign · Egypt">Social media campaign · Egypt</small></div>
+        </article>
+        <article class="card rv square" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sahab-social-2.jpg" alt="Sahab social media post 2"></div>
+          <div class="meta"><b data-en="Sahab">Sahab</b><small data-en="Social media campaign · Egypt">Social media campaign · Egypt</small></div>
+        </article>
+        <article class="card rv square" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sahab-social-3.jpg" alt="Sahab social media post 3"></div>
+          <div class="meta"><b data-en="Sahab">Sahab</b><small data-en="Social media campaign · Egypt">Social media campaign · Egypt</small></div>
+        </article>
+        <article class="card rv square" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-sahab-social-4.jpg" alt="Sahab social media post 4"></div>
+          <div class="meta"><b data-en="Sahab">Sahab</b><small data-en="Social media campaign · Egypt">Social media campaign · Egypt</small></div>
+        </article>
+        <article class="card rv square" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-kokobeef-social-1.jpg" alt="Koko &amp; Beef social media post 1"></div>
+          <div class="meta"><b data-en="Koko &amp; Beef">Koko &amp; Beef</b><small data-en="Social media campaign · Egypt">Social media campaign · Egypt</small></div>
+        </article>
+        <article class="card rv square" data-c="social">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-kokobeef-social-2.jpg" alt="Koko &amp; Beef social media post 2"></div>
+          <div class="meta"><b data-en="Koko &amp; Beef">Koko &amp; Beef</b><small data-en="Social media campaign · Egypt">Social media campaign · Egypt</small></div>
+        </article>
+        <div class="brand-row" data-for="covers"><span>Basmat Kateb</span></div>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-basmat-1.jpg" alt="Basmat Kateb cover: Madha Law Lam Yakun Muhammad Nabiyan"></div>
+          <div class="meta"><b data-en="Madha Law Lam Yakun Muhammad Nabiyan">Madha Law Lam Yakun Muhammad Nabiyan</b><small data-en="Dr. Muhannad Muhammad Muqallad · Basmat Kateb">Dr. Muhannad Muhammad Muqallad · Basmat Kateb</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-basmat-2.jpg" alt="Basmat Kateb cover: Fann Sina'at Al-Otour"></div>
+          <div class="meta"><b data-en="Fann Sina'at Al-Otour">Fann Sina'at Al-Otour</b><small data-en="Dr. Ahmed Farag · Basmat Kateb">Dr. Ahmed Farag · Basmat Kateb</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-basmat-3.jpg" alt="Basmat Kateb cover: Al-Jarima Al-Kamila"></div>
+          <div class="meta"><b data-en="Al-Jarima Al-Kamila">Al-Jarima Al-Kamila</b><small data-en="Dr. Amr Youssef · Basmat Kateb">Dr. Amr Youssef · Basmat Kateb</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-basmat-4.jpg" alt="Basmat Kateb cover: Lawn Ma'dani"></div>
+          <div class="meta"><b data-en="Lawn Ma'dani">Lawn Ma'dani</b><small data-en="Bahaa El-Din Ibrahim · Basmat Kateb">Bahaa El-Din Ibrahim · Basmat Kateb</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-basmat-5.jpg" alt="Basmat Kateb cover: Labbayk Hajjan Bila Hayra"></div>
+          <div class="meta"><b data-en="Labbayk Hajjan Bila Hayra">Labbayk Hajjan Bila Hayra</b><small data-en="Abdel Hadi Abdel Wahab Oqab · Basmat Kateb">Abdel Hadi Abdel Wahab Oqab · Basmat Kateb</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-basmat-6.jpg" alt="Basmat Kateb cover: Wa Bashshir"></div>
+          <div class="meta"><b data-en="Wa Bashshir">Wa Bashshir</b><small data-en="Abdullah Sarhan · Basmat Kateb">Abdullah Sarhan · Basmat Kateb</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-basmat-7.jpg" alt="Basmat Kateb cover: Zilama"></div>
+          <div class="meta"><b data-en="Zilama">Zilama</b><small data-en="Mohamed Ahmed · Basmat Kateb">Mohamed Ahmed · Basmat Kateb</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-basmat-8.jpg" alt="Basmat Kateb cover: Quwwat Al-Ayn Al-Thalitha"></div>
+          <div class="meta"><b data-en="Quwwat Al-Ayn Al-Thalitha">Quwwat Al-Ayn Al-Thalitha</b><small data-en="Randa Badr · Basmat Kateb">Randa Badr · Basmat Kateb</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-basmat-9.jpg" alt="Basmat Kateb cover: Khiyanat Rajul wa Inkisar Untha"></div>
+          <div class="meta"><b data-en="Khiyanat Rajul wa Inkisar Untha">Khiyanat Rajul wa Inkisar Untha</b><small data-en="Hayes Gamal · Basmat Kateb">Hayes Gamal · Basmat Kateb</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-basmat-10.jpg" alt="Basmat Kateb cover: Hadi Badi"></div>
+          <div class="meta"><b data-en="Hadi Badi">Hadi Badi</b><small data-en="Dr. Wissam Hussein · Basmat Kateb">Dr. Wissam Hussein · Basmat Kateb</small></div>
+        </article>
+        <div class="brand-row" data-for="covers"><span>Dhatak</span></div>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-dhatak-1.jpg" alt="Dhatak cover: Ubar"></div>
+          <div class="meta"><b data-en="Ubar">Ubar</b><small data-en="Mohamed Hussein · Dhatak">Mohamed Hussein · Dhatak</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-dhatak-2.jpg" alt="Dhatak cover: Tazkirat Al-Uns"></div>
+          <div class="meta"><b data-en="Tazkirat Al-Uns">Tazkirat Al-Uns</b><small data-en="Shahd Tarek · Dhatak">Shahd Tarek · Dhatak</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-dhatak-3.jpg" alt="Dhatak cover: Zalami Al-Aleef"></div>
+          <div class="meta"><b data-en="Zalami Al-Aleef">Zalami Al-Aleef</b><small data-en="Safia Gera · Dhatak">Safia Gera · Dhatak</small></div>
+        </article>
+        <article class="card rv" data-c="covers">
+          <div class="shot"><img loading="lazy" decoding="async" src="assets/work-dhatak-4.jpg" alt="Dhatak cover: Khalis Ma'a Al-Shukr"></div>
+          <div class="meta"><b data-en="Khalis Ma'a Al-Shukr">Khalis Ma'a Al-Shukr</b><small data-en="Ahmed Fawzi · Dhatak">Ahmed Fawzi · Dhatak</small></div>
+        </article>
+        <div class="brand-row" data-for="covers"><span>Kianak</span></div>
+        <article class="card rv fit" data-c="covers">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/work-asmar-al-zaman.jpg" alt="Asmar Al-Zaman cover"></div>
+          <div class="meta"><b data-en="Asmar Al-Zaman">Asmar Al-Zaman</b><small data-en="Ahmed Nagy · Kianak">Ahmed Nagy · Kianak</small></div>
+        </article>
+        <div class="brand-row" data-for="case"><span>Bright Steps</span></div>
+        <article class="card rv fit wide" data-c="case">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/bs-logo-old.jpg" alt="The previous Bright Steps logo"></div>
+          <div class="meta"><b data-en="The old mark">The old mark</b><small data-en="Bright Steps · Before">Bright Steps · Before</small></div>
+        </article>
+        <article class="card rv fit square" data-c="case">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/bs-logo-new.jpg" alt="The new Bright Steps wordmark"></div>
+          <div class="meta"><b data-en="The new wordmark">The new wordmark</b><small data-en="Bright Steps · Identity">Bright Steps · Identity</small></div>
+        </article>
+        <article class="card rv fit" data-c="case">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/bs-poster-workshop.jpg" alt="Bright Steps workshop announcement"></div>
+          <div class="meta"><b data-en="Workshop announcement">Workshop announcement</b><small data-en="Bright Steps · Launch campaign">Bright Steps · Launch campaign</small></div>
+        </article>
+        <article class="card rv fit square" data-c="case">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/bs-poster-reasons.jpg" alt="Bright Steps ten reasons post"></div>
+          <div class="meta"><b data-en="Ten reasons">Ten reasons</b><small data-en="Bright Steps · Launch campaign">Bright Steps · Launch campaign</small></div>
+        </article>
+        <article class="card rv fit" data-c="case">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/bs-poster-schedule.jpg" alt="Bright Steps weekly activity schedule"></div>
+          <div class="meta"><b data-en="The daily rhythm">The daily rhythm</b><small data-en="Bright Steps · Launch campaign">Bright Steps · Launch campaign</small></div>
+        </article>
+        <article class="card rv fit square" data-c="case">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/bs-poster-play.jpg" alt="Bright Steps play is learning post"></div>
+          <div class="meta"><b data-en="Play is learning">Play is learning</b><small data-en="Bright Steps · Launch campaign">Bright Steps · Launch campaign</small></div>
+        </article>
+        <article class="card rv fit" data-c="case">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/bs-camp-scouting.jpg" alt="Bright Steps scouting day post"></div>
+          <div class="meta"><b data-en="Scouting day">Scouting day</b><small data-en="Bright Steps · Applied">Bright Steps · Applied</small></div>
+        </article>
+        <article class="card rv fit" data-c="case">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/bs-camp-tent.jpg" alt="Bright Steps pitching the tent post"></div>
+          <div class="meta"><b data-en="Pitching the tent">Pitching the tent</b><small data-en="Bright Steps · Applied">Bright Steps · Applied</small></div>
+        </article>
+        <div class="brand-row" data-for="art"><span>Personal work</span></div>
+        <article class="card rv fit" data-c="art">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/art-1.jpg" alt="Personal artwork: a close-up of an eye with a tear"></div>
+          <div class="meta"><b lang="ar">أيعقل أن يحب المرء حزنه دون سبب؟</b><small>Personal work</small></div>
+        </article>
+        <article class="card rv fit square" data-c="art">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/art-2.jpg" alt="Personal artwork: a figure with a suitcase in a field of blue flowers"></div>
+          <div class="meta"><b lang="ar">فأضاءت!</b><small>Personal work</small></div>
+        </article>
+        <article class="card rv fit" data-c="art">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/art-3.jpg" alt="Personal artwork: a painted face with three torn-paper speech bubbles"></div>
+          <div class="meta"><b lang="ar">لماذا كل هذا السوداوية في كتاباتك؟</b><small>Personal work</small></div>
+        </article>
+        <article class="card rv fit square" data-c="art">
+          <div class="shot"><img class="fit-img" loading="lazy" decoding="async" src="assets/art-4.jpg" alt="Personal artwork: a figure in a boat on a night sea"></div>
+          <div class="meta"><b lang="ar">مات الهوى فتعال نقسم إرثه</b><small>Personal work</small></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="ab-grid">
+        <div class="ab-photo rv"><img src="assets/omar.jpg" alt="Omar Gomaa"></div>
+        <div class="ab-text rv">
+          <div class="tag" data-en="About">About</div>
+          <h2 style="margin-bottom:clamp(18px,2.4vw,28px)" data-en="Designer, and a novelist.">Designer, and a novelist.</h2>
+          <p data-en="I'm a graphic designer based in Minya, Egypt. I studied nursing before design, which is where I learned to be precise about things people depend on.">I'm a graphic designer based in Minya, Egypt. I studied nursing before design, which is where I learned to be precise about things people depend on.</p>
+          <p data-en="I write novels too, which is probably why I care so much about what a cover says before anyone reads a word.">I write novels too, which is probably why I care so much about what a cover says before anyone reads a word.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="ct-inner rv">
+        <div class="tag" data-en="Let's talk">Let's talk</div>
+        <a class="mail" href="mailto:oo6777022@gmail.com">oo6777022@gmail.com</a>
+        <a class="cvbtn" href="assets/Omar-Gomaa-Soliman-CV.pdf" download="Omar-Gomaa-Soliman-CV.pdf" type="application/pdf"><span data-en="Download CV">Download CV</span><i>↓</i></a>
+        <div class="ct-row">
+          <a href="https://wa.me/201016120566" target="_blank" rel="noopener">WhatsApp ↗</a>
+          <a href="https://www.instagram.com/omar_gomaa49/" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="https://www.linkedin.com/in/omar-gomaa49/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://www.behance.net/omargomaa49" target="_blank" rel="noopener">Behance ↗</a>
+        </div>
+      </div>
+      <footer>
+        <span>© 2026 Omar Gomaa</span>
+        <span data-en="Graphic designer · Minya, Egypt">Graphic designer · Minya, Egypt</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous piece">&#8249;</button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next piece">&#8250;</button>
+  <figure class="lb-fig" id="lbFig">
+    <img id="lbImg" alt="">
+    <figcaption class="lb-cap"><b id="lbTitle"></b><small id="lbSub"></small><span id="lbCount"></span></figcaption>
+  </figure>
+</div>
+
+<script>
+(function(){
+  var hdr=document.getElementById('hdr');
+  function onScroll(){ hdr.classList.toggle('solid', window.scrollY>24); }
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  function goSection(f){
+    var btn=document.querySelector('#filters button[data-f="'+f+'"]');
+    if(btn) btn.click();
+  }
+  document.querySelectorAll('.sec-card').forEach(function(c){
+    c.addEventListener('click',function(){ goSection(c.getAttribute('data-sec')); });
+    c.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); goSection(c.getAttribute('data-sec')); }
+    });
+  });
+
+  document.getElementById('filters').addEventListener('click',function(ev){
+    var b=ev.target.closest('button'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    var f=b.getAttribute('data-f');
+    document.getElementById('grid').classList.toggle('social-on', f==='social');
+    document.getElementById('grid').classList.toggle('covers-on', f==='covers');
+    document.getElementById('grid').classList.toggle('pack-on', f==='pack');
+    document.getElementById('grid').classList.toggle('print-on', f==='print');
+    document.getElementById('grid').classList.toggle('case-on', f==='case');
+    document.getElementById('grid').classList.toggle('art-on', f==='art');
+    var csNote=document.getElementById('csNote');
+    if(csNote) csNote.classList.toggle('on', f==='case');
+    document.getElementById('grid').classList.toggle('all-on', f==='all');
+    document.querySelectorAll('#grid .card').forEach(function(c){
+      c.classList.toggle('hide', f!=='all' && c.getAttribute('data-c')!==f);
+    });
+    closeLb();
+  });
+
+  /* ---------- lightbox ---------- */
+  var lb=document.getElementById('lb'), lbFig=document.getElementById('lbFig'),
+      lbImg=document.getElementById('lbImg'), lbTitle=document.getElementById('lbTitle'),
+      lbSub=document.getElementById('lbSub'), lbCount=document.getElementById('lbCount'),
+      lbClose=document.getElementById('lbClose'), lbPrev=document.getElementById('lbPrev'),
+      lbNext=document.getElementById('lbNext'),
+      lbList=[], lbIndex=0, lbOpen=false, lbReturn=null;
+
+  function visiblePieces(){
+    return Array.prototype.filter.call(document.querySelectorAll('#grid .card[data-c]'), function(c){
+      return getComputedStyle(c).display!=='none';
+    });
+  }
+  function renderLb(){
+    var card=lbList[lbIndex]; if(!card) return;
+    var img=card.querySelector('img');
+    lbImg.src=(img&&(img.currentSrc||img.getAttribute('src')))||'';
+    lbImg.alt=(img&&img.alt)||'';
+    lbTitle.textContent=card.querySelector('.meta b')?card.querySelector('.meta b').textContent:'';
+    var sub=card.querySelector('.meta small');
+    lbSub.textContent=sub?sub.textContent:'';
+    lbCount.textContent=(lbIndex+1)+' / '+lbList.length;
+    lbPrev.hidden=lbNext.hidden=(lbList.length<2);
+  }
+  function openLb(card){
+    lbList=visiblePieces();
+    lbIndex=lbList.indexOf(card);
+    if(lbIndex<0){ lbList=[card]; lbIndex=0; }
+    lbReturn=card;
+    renderLb();
+    lb.classList.add('on'); lb.setAttribute('aria-hidden','false');
+    document.body.classList.add('lb-open');
+    lbOpen=true;
+    lbClose.focus({preventScroll:true});
+  }
+  function closeLb(){
+    if(!lbOpen) return;
+    lb.classList.remove('on'); lb.setAttribute('aria-hidden','true');
+    document.body.classList.remove('lb-open');
+    lbOpen=false;
+    if(lbReturn && lbReturn.focus) lbReturn.focus({preventScroll:true});
+  }
+  function stepLb(d){
+    if(!lbOpen||lbList.length<2) return;
+    lbIndex=(lbIndex+d+lbList.length)%lbList.length;
+    renderLb();
+  }
+
+  document.getElementById('grid').addEventListener('click',function(ev){
+    var card=ev.target.closest('.card');
+    if(!card||card.classList.contains('sec-card')||!card.hasAttribute('data-c')) return;
+    openLb(card);
+  });
+  document.getElementById('grid').addEventListener('keydown',function(ev){
+    var card=ev.target.closest('.card');
+    if(!card||card.classList.contains('sec-card')||!card.hasAttribute('data-c')) return;
+    if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); openLb(card); }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#grid .card[data-c]'),function(c){
+    c.setAttribute('tabindex','0'); c.setAttribute('role','button');
+  });
+
+  lbClose.addEventListener('click',closeLb);
+  lbPrev.addEventListener('click',function(){ stepLb(-1); });
+  lbNext.addEventListener('click',function(){ stepLb(1); });
+  lb.addEventListener('click',function(ev){
+    if(ev.target===lb||ev.target===lbFig) closeLb();
+  });
+  document.addEventListener('keydown',function(ev){
+    if(!lbOpen) return;
+    if(ev.key==='Escape'){ ev.preventDefault(); closeLb(); }
+    else if(ev.key==='ArrowRight'){ ev.preventDefault(); stepLb(1); }
+    else if(ev.key==='ArrowLeft'){ ev.preventDefault(); stepLb(-1); }
+  });
+  var lbTX=0,lbTY=0;
+  lb.addEventListener('touchstart',function(ev){
+    if(ev.touches.length!==1) return;
+    lbTX=ev.touches[0].clientX; lbTY=ev.touches[0].clientY;
+  },{passive:true});
+  lb.addEventListener('touchend',function(ev){
+    if(!ev.changedTouches.length) return;
+    var dx=ev.changedTouches[0].clientX-lbTX, dy=ev.changedTouches[0].clientY-lbTY;
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.2) stepLb(dx<0?1:-1);
+  },{passive:true});
+})();
+</script>
+
+</body>
+</html>

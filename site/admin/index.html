@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Work dashboard — Omar Gomaa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000004; --ink:#fbfef9; --soft:rgba(251,254,249,.66); --line:rgba(251,254,249,.14);
+    --panel:#0a0a0e; --panel2:#101015; --accent:#f0f0f0; --ok:#6ddba0; --warn:#f0c46d; --bad:#f08a8a;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:'Inter Tight','IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .top{
+    display:flex;align-items:center;gap:16px;padding:16px clamp(16px,3vw,28px);
+    border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:10;
+  }
+  .top h1{font-size:16px;font-weight:500;margin:0;letter-spacing:-.01em}
+  .top .sp{flex:1}
+  .top .live{font-size:12.5px;color:var(--soft);display:flex;align-items:center;gap:7px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--soft)}
+  .dot.ok{background:var(--ok)} .dot.warn{background:var(--warn)} .dot.bad{background:var(--bad)}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(16px,2vw,28px);padding:clamp(16px,3vw,28px);align-items:start}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr}.wrap>div:nth-child(2){order:-1}}
+  @media(max-width:520px){
+    .top{padding:12px 14px;gap:10px}
+    .top h1{font-size:14px;line-height:1.2;max-width:96px}
+    .top .live{font-size:11.5px}
+    .wrap{padding:14px}
+    .card{padding:14px}
+  }
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card + .card{margin-top:16px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--soft);font-weight:500;margin:0 0 14px}
+  label{display:block;font-size:12.5px;color:var(--soft);margin:12px 0 6px}
+  input[type=text],input[type=password],select,textarea{
+    width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;
+  }
+  textarea{resize:vertical;min-height:64px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(251,254,249,.4)}
+  button{
+    font:inherit;font-size:14px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--ink);padding:10px 16px;cursor:pointer;transition:background .2s,border-color .2s,opacity .2s;
+  }
+  button:hover{background:#17171d;border-color:rgba(251,254,249,.28)}
+  button.primary{background:var(--ink);color:#08080b;border-color:var(--ink);font-weight:500}
+  button.primary:hover{opacity:.88;background:var(--ink)}
+  button.ghost{background:transparent}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .sect{margin-top:22px}
+  .sect:first-child{margin-top:0}
+  .sect h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 10px;font-weight:500;display:flex;gap:8px;align-items:center}
+  .sect h3 span{color:rgba(251,254,249,.4)}
+  .pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+  .piece{background:var(--panel2);border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
+  .piece img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#070709}
+  .piece .cap{padding:7px 9px 9px;font-size:11.5px;line-height:1.35;color:var(--soft);min-height:44px;overflow:hidden}
+  .piece .acts{display:flex;border-top:1px solid var(--line)}
+  .piece .acts button{flex:1;border:0;border-radius:0;padding:7px 4px;font-size:11.5px;background:transparent;color:var(--soft)}
+  .piece .acts button:hover{color:var(--ink);background:#17171d}
+  .drop{
+    border:1px dashed rgba(251,254,249,.28);border-radius:12px;padding:18px;text-align:center;color:var(--soft);
+    font-size:13px;cursor:pointer;transition:border-color .2s,background .2s;
+  }
+  .drop.hot{border-color:rgba(251,254,249,.6);background:rgba(251,254,249,.04)}
+  .drop img{max-width:100%;max-height:180px;border-radius:8px;display:block;margin:0 auto}
+  .log{font-size:12.5px;color:var(--soft);white-space:pre-wrap;margin-top:10px;max-height:220px;overflow:auto}
+  .log .add{color:var(--ok)} .log .del{color:var(--bad)}
+  .hint{font-size:12.5px;color:rgba(251,254,249,.5);margin-top:10px}
+  .bad{color:var(--bad)} .ok{color:var(--ok)} .warn{color:var(--warn)}
+  .hidden{display:none !important}
+  .banner{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-size:13px;margin-bottom:14px}
+  .kbd{font-family:ui-monospace,monospace;font-size:12px;background:#17171d;padding:2px 6px;border-radius:5px;border:1px solid var(--line)}
+  .ar{direction:rtl;text-align:right}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Work dashboard</h1>
+  <span class="sp"></span>
+  <span class="live"><i class="dot" id="liveDot"></i><span id="liveText">not connected</span></span>
+  <a href="/" style="font-size:13px;color:var(--soft);text-decoration:none">View site ↗</a>
+</div>
+
+<div class="wrap">
+  <!-- left: the work -->
+  <div>
+    <div class="card" id="setupCard">
+      <h2>Connect</h2>
+      <div class="banner" id="setupNote">This dashboard saves your work to a GitHub repository, and a GitHub Action publishes it to the site. Nothing is published until you press Save.</div>
+      <label for="repoInput">Repository, as <span class="kbd">owner/name</span></label>
+      <input type="text" id="repoInput" placeholder="omargomaa/portfolio-site" autocomplete="off">
+      <label for="tokenInput">GitHub token (fine-grained, Contents: Read and write on this repository)</label>
+      <input type="password" id="tokenInput" placeholder="github_pat_…" autocomplete="off">
+      <div class="row" style="margin-top:14px">
+        <button class="primary" id="connectBtn">Connect</button>
+        <button class="ghost" id="forgetBtn">Forget</button>
+      </div>
+      <div class="hint">The token stays in this browser only. It is never sent anywhere except api.github.com.</div>
+    </div>
+
+    <div class="card hidden" id="workCard">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <h2 style="margin:0">The work</h2>
+        <div class="row">
+          <input type="text" id="search" placeholder="Find a piece…" style="width:180px;padding:7px 10px;font-size:13px">
+          <button class="ghost" id="reloadBtn">Reload</button>
+        </div>
+      </div>
+      <div id="pieces"></div>
+      <div class="hint" id="countNote"></div>
+    </div>
+  </div>
+
+  <!-- right: editor -->
+  <div>
+    <div class="card hidden" id="editorCard">
+      <h2 id="editorTitle">Add a piece</h2>
+      <label for="sectionSel">Section</label>
+      <select id="sectionSel"></select>
+
+      <label>Image</label>
+      <div class="drop" id="drop">Drop an image here, or click to choose<div class="hint" style="margin-top:6px">JPEG or PNG. Large files are shrunk to 1400px before they are saved.</div></div>
+      <input type="file" id="fileInput" accept="image/*" class="hidden">
+
+      <label for="capInput">Caption — the line under the piece</label>
+      <textarea id="capInput" placeholder="Type the caption exactly as you want it to read" dir="auto"></textarea>
+
+      <label for="subInput">Small line under it (optional)</label>
+      <input type="text" id="subInput" placeholder="e.g. Personal work" dir="auto">
+
+      <div class="row" style="margin-top:16px">
+        <button class="primary" id="saveBtn" disabled>Save to site</button>
+        <button class="ghost" id="cancelBtn">Cancel</button>
+      </div>
+      <div class="hint">Saving commits the change and the site republishes itself in about a minute.</div>
+    </div>
+
+    <div class="card hidden" id="pendingCard">
+      <h2>Pending change</h2>
+      <div id="pendingBody" class="log">No changes yet.</div>
+    </div>
+  </div>
+</div>
+
+<script src="engine.js"></script>
+<script>
+(function(){
+  'use strict';
+  var API = 'https://api.github.com';
+  var SITE = location.origin;
+  var FILE = 'site/index.html';
+  var SECTIONS_FALLBACK = [];
+
+  var cfg = {
+    repo: localStorage.getItem('wg_repo') || '',
+    token: localStorage.getItem('wg_token') || ''
+  };
+
+  var state = {
+    html: '',          // the repository's index.html, as loaded
+    working: '',       // with pending edits applied
+    sha: '',           // blob sha of the loaded file
+    pieces: [],
+    sections: [],
+    pending: [],       // {kind:'add'|'edit'|'remove', label, undo:function}
+    uploads: [],       // {path, base64, previewUrl, name}
+    editing: null      // piece being edited, or null when adding
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+
+  function setLive(text, kind){
+    $('liveText').textContent = text;
+    var d = $('liveDot'); d.className = 'dot' + (kind ? ' ' + kind : '');
+  }
+
+  /* ---------- github ---------- */
+  function gh(path, opts){
+    opts = opts || {};
+    return fetch(API + path, {
+      method: opts.method || 'GET',
+      headers: Object.assign({
+        'Authorization': 'Bearer ' + cfg.token,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      }, opts.headers || {}),
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function(r){
+      return r.text().then(function(t){
+        var data = null;
+        try { data = t ? JSON.parse(t) : null; } catch(e){ data = { raw: t }; }
+        if (!r.ok) {
+          var msg = (data && data.message) || ('HTTP ' + r.status);
+          var err = new Error(msg); err.status = r.status; err.data = data; throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function b64encodeUtf8(str){
+    var bytes = new TextEncoder().encode(str);
+    var s = '', CH = 0x8000;
+    for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(s);
+  }
+  function b64decodeUtf8(b64){
+    var bin = atob(String(b64).replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function b64FromArrayBuffer(buf){
+    var bytes = new Uint8Array(buf), s = '', CH = 0x8000;
+    for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(s);
+  }
+
+  function loadSite(){
+    setLive('loading…', 'warn');
+    return gh('/repos/' + cfg.repo + '/contents/' + FILE + '?ref=main')
+      .then(function(data){
+        state.sha = data.sha;
+        state.html = b64decodeUtf8(data.content);
+        state.working = state.html;
+        state.pending = [];
+        state.uploads = [];
+        render();
+        setLive('connected · nothing pending', 'ok');
+      })
+      .catch(function(err){
+        if (err.status === 404) setLive('repository or file not found', 'bad');
+        else if (err.status === 401 || err.status === 403) setLive('token rejected', 'bad');
+        else setLive('could not load: ' + err.message, 'bad');
+        throw err;
+      });
+  }
+
+  /* ---------- rendering ---------- */
+  function render(){
+    state.pieces = WorkEngine.pieces(state.working);
+    state.sections = WorkEngine.sections(state.working);
+    var box = $('pieces');
+    box.innerHTML = '';
+    var filter = ($('search').value || '').trim().toLowerCase();
+    var bySect = {};
+    state.pieces.forEach(function(p){
+      if (filter && (p.caption + ' ' + p.sub + ' ' + p.src).toLowerCase().indexOf(filter) < 0) return;
+      (bySect[p.section] = bySect[p.section] || []).push(p);
+    });
+    state.sections.forEach(function(s){
+      var list = bySect[s.id] || [];
+      if (!list.length) return;
+      var sec = document.createElement('div');
+      sec.className = 'sect';
+      sec.innerHTML = '<h3>' + esc(s.label) + ' <span>' + list.length + '</span></h3>';
+      var grid = document.createElement('div');
+      grid.className = 'pieces';
+      list.forEach(function(p){
+        var el = document.createElement('div');
+        el.className = 'piece';
+        var up = state.uploads.filter(function(u){ return u.path === p.src; })[0];
+        var thumb = up ? up.previewUrl : (SITE + '/' + p.src);
+        el.innerHTML =
+          '<img src="' + esc(thumb) + '" alt="" loading="lazy">' +
+          '<div class="cap' + (/[\u0600-\u06FF]/.test(p.caption) ? ' ar' : '') + '">' + esc(p.caption) + (p.sub ? '<br><span style="opacity:.6">' + esc(p.sub) + '</span>' : '') + '</div>' +
+          '<div class="acts"><button data-act="edit">Edit</button><button data-act="remove">Remove</button></div>';
+        el.querySelector('[data-act=edit]').onclick = function(){ startEdit(p); };
+        el.querySelector('[data-act=remove]').onclick = function(){ doRemove(p); };
+        grid.appendChild(el);
+      });
+      sec.appendChild(grid);
+      box.appendChild(sec);
+    });
+    if (!box.children.length) box.innerHTML = '<div class="hint">Nothing matches that.</div>';
+    $('countNote').textContent = state.pieces.length + ' pieces in ' + state.sections.length + ' sections.';
+    // section select
+    var sel = $('sectionSel');
+    var keep = sel.value;
+    sel.innerHTML = state.sections.map(function(s){ return '<option value="' + esc(s.id) + '">' + esc(s.label) + '</option>'; }).join('');
+    if (keep) sel.value = keep;
+    renderPending();
+  }
+
+  function renderPending(){
+    var body = $('pendingBody');
+    if (!state.pending.length) {
+      body.textContent = 'No changes yet.';
+      $('saveBtn').disabled = true;
+      return;
+    }
+    var diff = WorkEngine.diffSummary(state.html, state.working);
+    var places = diff.hunks === 1 ? '1 place' : diff.hunks + ' places';
+    var html = '<div style="margin-bottom:8px">' + state.pending.length + ' change' + (state.pending.length===1?'':'s') +
+      ' · ' + diff.changed + ' line' + (diff.changed===1?'':'s') + ' in ' + places + '</div>';
+    var CAP = 8;
+    diff.removed.slice(0, CAP).forEach(function(l){ html += '<div class="del">- ' + esc(l.trim().slice(0, 160)) + '</div>'; });
+    diff.added.slice(0, CAP).forEach(function(l){ html += '<div class="add">+ ' + esc(l.trim().slice(0, 160)) + '</div>'; });
+    if (diff.removed.length > CAP || diff.added.length > CAP) {
+      html += '<div class="hint">(+' + Math.max(0, diff.removed.length - CAP) + ' more removed, +' + Math.max(0, diff.added.length - CAP) + ' more added, not shown)</div>';
+    }
+    html += '<div style="margin-top:10px">' + state.pending.map(function(p){ return '• ' + esc(p.label); }).join('<br>') + '</div>';
+    body.innerHTML = html;
+    $('saveBtn').disabled = false;
+  }
+
+  /* ---------- actions ---------- */
+  function startEdit(p){
+    state.editing = p;
+    $('editorTitle').textContent = 'Edit caption';
+    $('sectionSel').value = p.section;
+    $('sectionSel').disabled = true;
+    $('capInput').value = p.caption;
+    $('subInput').value = p.sub || '';
+    $('drop').classList.add('hidden');
+    $('saveBtn').textContent = 'Save caption';
+    $('saveBtn').disabled = false;
+    $('cancelBtn').classList.remove('hidden');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function startAdd(){
+    state.editing = null;
+    $('editorTitle').textContent = 'Add a piece';
+    $('sectionSel').disabled = false;
+    $('capInput').value = '';
+    $('subInput').value = defaultSub($('sectionSel').value);
+    $('drop').classList.remove('hidden');
+    $('saveBtn').textContent = 'Save to site';
+    $('saveBtn').disabled = true;
+    $('cancelBtn').classList.add('hidden');
+  }
+
+  function defaultSub(sectionId){
+    var p = state.pieces.filter(function(x){ return x.section === sectionId; })[0];
+    return p ? (p.sub || '') : '';
+  }
+
+  function applyEdit(){
+    var p = state.editing;
+    if (!p) return;
+    var cap = $('capInput').value.trim();
+    if (!cap) { alert('The caption cannot be empty.'); return; }
+    var sub = $('subInput').value.trim();
+    var before = state.working;
+    try {
+      state.working = WorkEngine.editPiece(state.working, p, {caption: cap, sub: sub});
+    } catch(e){ alert('Could not edit that piece: ' + e.message); return; }
+    if (state.working === before) { setLive('no change to save', 'warn'); return; }
+    state.pending.push({kind:'edit', label:'Caption: ' + cap.slice(0, 60)});
+    state.editing = null;
+    $('sectionSel').disabled = false;
+    $('cancelBtn').classList.add('hidden');
+    render();
+    startAdd();
+    setLive('unsaved change', 'warn');
+  }
+
+  function doRemove(p){
+    if (!confirm('Remove this piece from the site?\n\n' + p.caption)) return;
+    var before = state.working;
+    try {
+      state.working = WorkEngine.removePiece(state.working, p);
+    } catch(e){ alert('Could not remove that piece: ' + e.message); return; }
+    if (state.working === before) return;
+    state.pending.push({kind:'remove', label:'Removed: ' + p.caption.slice(0, 60)});
+    render();
+    setLive('unsaved change', 'warn');
+  }
+
+  /* ---------- image handling ---------- */
+  var picked = null; // {name, mime, dataUrl, base64, ext}
+
+  function shrink(file){
+    return new Promise(function(resolve, reject){
+      var isPng = /png$/i.test(file.type) || /\.png$/i.test(file.name);
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        var max = 1400;
+        var w = img.naturalWidth, h = img.naturalHeight;
+        var scale = Math.min(1, max / Math.max(w, h));
+        var tw = Math.round(w * scale), th = Math.round(h * scale);
+        if (isPng && scale === 1) {
+          var fr = new FileReader();
+          fr.onload = function(){ URL.revokeObjectURL(url); resolve({dataUrl: fr.result, base64: String(fr.result).split(',')[1], ext: 'png'}); };
+          fr.onerror = reject;
+          fr.readAsDataURL(file);
+          return;
+        }
+        var c = document.createElement('canvas');
+        c.width = tw; c.height = th;
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#000004'; ctx.fillRect(0, 0, tw, th);
+        ctx.drawImage(img, 0, 0, tw, th);
+        var dataUrl = c.toDataURL('image/jpeg', 0.86);
+        URL.revokeObjectURL(url);
+        resolve({dataUrl: dataUrl, base64: dataUrl.split(',')[1], ext: 'jpg', ratio: tw / th});
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('that file could not be read as an image')); };
+      img.src = url;
+    });
+  }
+
+  function handleFile(file){
+    if (!file) return;
+    shrink(file).then(function(res){
+      picked = res;
+      picked.name = file.name;
+      $('drop').innerHTML = '<img src="' + res.dataUrl + '" alt="">' +
+        '<div class="hint" style="margin-top:8px">' + esc(file.name) + ' · saved as ' + res.ext.toUpperCase() + '</div>';
+      updateAddButton();
+    }).catch(function(e){ alert(e.message); });
+  }
+
+  function updateAddButton(){
+    if (state.editing) return;
+    $('saveBtn').disabled = !(picked && $('capInput').value.trim());
+  }
+
+  function applyAdd(){
+    if (state.editing) return;
+    var section = $('sectionSel').value;
+    var cap = $('capInput').value.trim();
+    var sub = $('subInput').value.trim();
+    if (!picked) { alert('Choose an image first.'); return; }
+    if (!cap) { alert('Type a caption first.'); return; }
+    var stamp = new Date();
+    var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+    var name = section + '-' + stamp.getFullYear() + pad(stamp.getMonth() + 1) + pad(stamp.getDate()) +
+      '-' + pad(stamp.getHours()) + pad(stamp.getMinutes()) + pad(stamp.getSeconds()) + '.' + picked.ext;
+    var path = 'assets/' + name;
+    var aspect = picked.ratio && picked.ratio > 0.92 ? 'square' : 'portrait';
+    var before = state.working;
+    try {
+      state.working = WorkEngine.addPiece(state.working, {
+        section: section, src: path, caption: cap, sub: sub, aspect: aspect, alt: cap
+      });
+    } catch(e){ alert('Could not add that piece: ' + e.message); return; }
+    if (state.working === before) { setLive('nothing to save', 'warn'); return; }
+    state.uploads.push({path: path, base64: picked.base64, previewUrl: picked.dataUrl, name: name});
+    state.pending.push({kind:'add', label:'Added to ' + section + ': ' + cap.slice(0, 50)});
+    picked = null;
+    $('drop').innerHTML = 'Drop an image here, or click to choose<div class="hint" style="margin-top:6px">JPEG or PNG. Large files are shrunk to 1400px before they are saved.</div>';
+    $('capInput').value = '';
+    $('subInput').value = defaultSub(section);
+    $('saveBtn').disabled = true;
+    render();
+    setLive('unsaved change', 'warn');
+  }
+
+  /* ---------- save ---------- */
+  function save(){
+    if (!state.pending.length) return;
+    $('saveBtn').disabled = true;
+    setLive('saving…', 'warn');
+    var msg = state.pending.map(function(p){ return p.label; }).join('; ');
+    var chain = Promise.resolve();
+
+    state.uploads.forEach(function(up){
+      chain = chain.then(function(){
+        return gh('/repos/' + cfg.repo + '/contents/site/' + up.path, {
+          method: 'PUT',
+          body: { message: 'Image: ' + up.name, content: up.base64, branch: 'main' }
+        }).catch(function(err){
+          if (err.status === 422) return null; // already there
+          throw err;
+        });
+      });
+    });
+
+    chain = chain.then(function(){
+      return gh('/repos/' + cfg.repo + '/contents/' + FILE, {
+        method: 'PUT',
+        body: { message: msg.slice(0, 200) || 'Update work', content: b64encodeUtf8(state.working), sha: state.sha, branch: 'main' }
+      });
+    }).then(function(res){
+      state.sha = res.content.sha;
+      state.html = state.working;
+      state.pending = [];
+      state.uploads = [];
+      setLive('saved · publishing…', 'warn');
+      render();
+      waitForLive();
+    }).catch(function(err){
+      if (err.status === 409) {
+        setLive('someone else changed the file', 'bad');
+        alert('The file changed on GitHub since you opened this page. Reload before saving again.');
+      } else {
+        setLive('save failed: ' + err.message, 'bad');
+        alert('Save failed: ' + err.message);
+      }
+      $('saveBtn').disabled = false;
+    });
+  }
+
+  function waitForLive(){
+    var started = Date.now();
+    var marker = state.pending && state.pending.length ? null : null;
+    var tries = 0;
+    var tick = function(){
+      tries++;
+      fetch(SITE + '/index.html?cb=' + Date.now(), {cache: 'no-store'})
+        .then(function(r){ return r.text(); })
+        .then(function(t){
+          if (t === state.html) {
+            setLive('live on the site', 'ok');
+            return;
+          }
+          if (Date.now() - started > 240000) {
+            setLive('saved, still publishing — reload in a minute', 'warn');
+            return;
+          }
+          setLive('publishing… (' + tries + ')', 'warn');
+          setTimeout(tick, 6000);
+        })
+        .catch(function(){
+          if (Date.now() - started > 240000) { setLive('saved, could not confirm', 'warn'); return; }
+          setTimeout(tick, 6000);
+        });
+    };
+    setTimeout(tick, 8000);
+  }
+
+  /* ---------- wiring ---------- */
+  function connect(){
+    cfg.repo = $('repoInput').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '');
+    cfg.token = $('tokenInput').value.trim();
+    if (!cfg.repo || !cfg.token) { alert('Fill in both fields.'); return; }
+    localStorage.setItem('wg_repo', cfg.repo);
+    localStorage.setItem('wg_token', cfg.token);
+    loadSite().then(showWork).catch(function(){});
+  }
+
+  function showWork(){
+    $('setupCard').classList.add('hidden');
+    $('workCard').classList.remove('hidden');
+    $('editorCard').classList.remove('hidden');
+    $('pendingCard').classList.remove('hidden');
+    startAdd();
+  }
+
+  $('connectBtn').onclick = connect;
+  $('forgetBtn').onclick = function(){
+    localStorage.removeItem('wg_repo'); localStorage.removeItem('wg_token');
+    location.reload();
+  };
+  $('reloadBtn').onclick = function(){ if (state.pending.length && !confirm('Throw away the changes you have not saved?')) return; loadSite().catch(function(){}); };
+  $('search').oninput = function(){ render(); };
+  $('sectionSel').onchange = function(){ if (!state.editing) $('subInput').value = defaultSub($('sectionSel').value); };
+  $('capInput').oninput = updateAddButton;
+  $('saveBtn').onclick = function(){ state.editing ? applyEdit() : applyAdd(); };
+  $('cancelBtn').onclick = function(){
+    state.editing = null;
+    $('sectionSel').disabled = false;
+    $('saveBtn').textContent = 'Save to site';
+    startAdd();
+  };
+  var drop = $('drop');
+  drop.onclick = function(){ $('fileInput').click(); };
+  drop.ondragover = function(e){ e.preventDefault(); drop.classList.add('hot'); };
+  drop.ondragleave = function(){ drop.classList.remove('hot'); };
+  drop.ondrop = function(e){
+    e.preventDefault(); drop.classList.remove('hot');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  };
+  $('fileInput').onchange = function(e){ if (e.target.files[0]) handleFile(e.target.files[0]); };
+  window.addEventListener('beforeunload', function(e){
+    if (state.pending.length) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  // boot
+  if (cfg.repo && cfg.token) {
+    $('repoInput').value = cfg.repo;
+    $('tokenInput').value = cfg.token;
+    loadSite().then(showWork).catch(function(){});
+  } else if (location.search.indexOf('preview') >= 0) {
+    // a look at the list without connecting: reads the published page, read-only
+    fetch('/index.html?cb=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.text(); })
+      .then(function(t){
+        state.html = t; state.working = t; state.sha = '';
+        render(); showWork();
+        setLive('preview only · not connected', 'warn');
+        $('saveBtn').disabled = true;
+      });
+  }
+})();
+</script>
+</body>
+</html>
