@@ -1,0 +1,51 @@
+name: Deploy to GitHub Pages
+
+# Publishes the site folder to GitHub Pages. Runs on every push to main, the
+# same trigger the surge publish uses, so a dashboard save publishes to both.
+# The site folder is uploaded as-is; nothing is built.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the site
+        uses: actions/checkout@v4
+
+      - name: Check the site before publishing
+        run: |
+          set -e
+          test -f site/index.html
+          grep -q 'id="grid"' site/index.html
+          grep -q '</html>' site/index.html
+          test -f site/assets/omar.jpg
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload the site folder
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
